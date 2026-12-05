@@ -240,7 +240,7 @@ FOCUS_LABELS = {}
 UI.update({
     "role_tag_m": "Manufacturer", "role_tag_k": "Kiyan · independent partner", "role_tag_r": "Retailer",
     "role_h_m": "Brings the category vision.", "role_h_k": "Structures the work, end to end.", "role_h_r": "Brings the store reality.",
-    "car_prev": "Previous partner", "car_next": "Next partner", "car_label": "Kiyan partners", "prev_at": "Career",
+    "car_prev": "Previous partner", "car_next": "Next partner", "car_label": "Kiyan partners", "car_faces": "Go to a partner", "car_go": "Show {name}", "prev_at": "Career",
     "mega_feat_tag": "Free proof of concept", "mega_feat_h": "One store, one category, one week.", "mega_feat_p": "See your shelf redesigned, with the justification, before deciding anything else.",
     "mega_more_h": "Kiyan",
     "lg_terms": "Terms of Use", "lg_privacy": "Privacy Policy", "lg_security": "Security", "lg_cookies": "Cookie Preferences",

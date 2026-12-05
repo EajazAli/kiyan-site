@@ -208,19 +208,21 @@
 
   /* ---------- carousel ---------- */
   $$('[data-carousel]').forEach(function (car) {
-    var track = $('.car-track', car), cards = $$('.profile', track), bar = $('.car-progress i', car), count = $('.car-count', car), btns = $$('.car-btn', car);
-    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var track = $('.car-track', car), cards = $$('.profile', track), faces = $$('.car-face', car), btns = $$('.car-btn', car);
     var sync = function () {
-      var max = track.scrollWidth - track.clientWidth, x = Math.abs(track.scrollLeft), p = max > 0 ? x / max : 1;
+      var max = track.scrollWidth - track.clientWidth, x = Math.abs(track.scrollLeft);
       var step = cards.length > 1 ? Math.abs(cards[1].offsetLeft - cards[0].offsetLeft) : 1;
-      var vis = Math.max(1, Math.round(track.clientWidth / step)), last = Math.min(cards.length, Math.round(x / step) + vis);
-      bar.style.inlineSize = Math.max(8, Math.min(100, (vis / cards.length + p * (1 - vis / cards.length)) * 100)) + '%';
-      count.textContent = pad(last) + ' / ' + pad(cards.length);
-      btns[0].disabled = x < 4; btns[1].disabled = x > max - 4;
+      var vis = Math.max(1, Math.round(track.clientWidth / step)), last = Math.min(cards.length, Math.round(x / step) + vis), first = Math.max(0, last - vis);
+      faces.forEach(function (f, i) { f.classList.toggle('is-on', i >= first && i < last); if (i === first) f.setAttribute('aria-current', 'true'); else f.removeAttribute('aria-current'); });
+      btns[0].disabled = x < 4; btns[1].disabled = x > max - 4; car.classList.toggle('is-end', x > max - 4);
     };
     btns.forEach(function (b) { b.addEventListener('click', function () {
       var step = cards.length > 1 ? Math.abs(cards[1].offsetLeft - cards[0].offsetLeft) : track.clientWidth;
       track.scrollBy({ left: step * (+b.dataset.dir) * (RTL ? -1 : 1), behavior: reduce ? 'auto' : 'smooth' });
+    }); });
+    faces.forEach(function (f) { f.addEventListener('click', function () {
+      var c = cards[+f.dataset.i];   /* offsets run backwards in right-to-left pages, which matches their negative scroll position */
+      track.scrollTo({ left: c.offsetLeft - cards[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
     }); });
     track.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
     window.addEventListener('resize', sync); sync();

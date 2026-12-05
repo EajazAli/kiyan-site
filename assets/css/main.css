@@ -669,16 +669,27 @@ dialog.search::backdrop{background:rgba(16,15,15,.55);backdrop-filter:blur(4px)}
 @media (max-width:1040px){.profile-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:680px){.profile-grid{grid-template-columns:1fr}}
 .carousel{position:relative}
-.car-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2 * 24px) / 3);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:4px 8px;overscroll-behavior-x:contain}
+.car-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * 24px) / 3.3);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:4px 8px;overscroll-behavior-x:contain}
 .car-track::-webkit-scrollbar{display:none}
 .car-track > .profile{scroll-snap-align:start}
-@media (max-width:1040px){.car-track{grid-auto-columns:calc((100% - 24px) / 2)}}
+/* the next card peeks in at the end edge and fades out, so visitors can see there is more; the fade goes once the last card is reached */
+.car-track{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 72px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 72px),transparent)}
+[dir="rtl"] .car-track{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 72px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 72px),transparent)}
+.carousel.is-end .car-track{-webkit-mask-image:none;mask-image:none}
+@media (max-width:1040px){.car-track{grid-auto-columns:calc((100% - 2 * 24px) / 2.3)}}
 @media (max-width:680px){.car-track{grid-auto-columns:86%;gap:14px}}
 .car-ui{display:flex;align-items:center;gap:14px;margin-top:24px}
-.car-progress{flex:1;block-size:2px;background:var(--line);position:relative;border-radius:2px;overflow:hidden}
-.car-progress i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--blue);transition:inline-size .25s}
-.car-count{font:500 .8125rem var(--font-mono);color:var(--muted);min-inline-size:5.5em;text-align:center}
-.car-btn{border:1px solid var(--line-strong);inline-size:48px;block-size:48px}
+/* face strip: one small portrait per partner; the ones on screen are lit and ringed, the rest dimmed */
+.car-faces{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.car-face{appearance:none;padding:0;margin:0;font:inherit;cursor:pointer;inline-size:48px;block-size:48px;border-radius:50%;overflow:hidden;background:#E9ECF1;color:#100F0F;border:0;box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--line-strong);opacity:.4;transition:opacity .25s,box-shadow .25s,transform .25s var(--ease)}
+.car-face img{inline-size:100%;block-size:100%;object-fit:cover;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.04)}
+.car-face span{display:grid;place-items:center;block-size:100%;font:600 .875rem/1 var(--font-display);letter-spacing:-.02em}
+.car-face:hover{opacity:.85;transform:translateY(-2px)}
+.car-face.is-on{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--blue)}
+.car-face:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+@media (max-width:680px){.car-faces{gap:8px}.car-face{inline-size:36px;block-size:36px}.car-btn{display:none}}
+@media (prefers-reduced-motion:reduce){.car-face{transition:none}.car-face:hover{transform:none}}
+.car-btn{border:1px solid var(--line-strong);inline-size:44px;block-size:44px}
 .car-btn:hover:not(:disabled){background:var(--text);color:var(--bg);border-color:var(--text)}
 .car-btn:disabled{opacity:.35;cursor:default}
 .car-btn[data-dir="-1"] svg{transform:scaleX(-1)}
@@ -716,7 +727,7 @@ dialog.search::backdrop{background:rgba(16,15,15,.55);backdrop-filter:blur(4px)}
 .legal-sec h2{font-size:clamp(1.5rem,2.4vw,2rem);margin-bottom:1.25rem}
 .legal-sec p{color:var(--muted);max-width:44em}
 @media (max-width:900px){.legal-nav{position:static;grid-auto-flow:column;overflow-x:auto;gap:20px;white-space:nowrap}}
-[lang="ar"] .hcard-tag,[lang="ar"] .car-count{font-size:.75rem}
+[lang="ar"] .hcard-tag{font-size:.75rem}
 [lang="ar"] .cred span,[lang="ar"] .profile-body .summary,[lang="ar"] .profile-body .role,[lang="ar"] .hcard-body ul,[lang="ar"] .cred li{font-size:.875rem}
 [lang="ar"] .cred b{font-family:"Poppins","Tajawal",sans-serif}
 /* photo on top, copy on solid ink below: faces stay clear of the text */

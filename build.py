@@ -432,10 +432,16 @@ def profile_card(p, focus=False):
     <div class="profile-photo">{portrait(p)}<div class="profile-chips">{chips}</div></div>
     <div class="profile-body"><h3>{e(p["name"])}</h3><p class="summary">{e(p["summary"])}</p>{cred}{mail}</div></article>'''
 
-def carousel(cards):
+def car_face(i, p):
+    """A small portrait under the carousel; clicking it brings that partner's card into view."""
+    pic = f'<img src="{A}assets/img/team/{p["photo"]}" alt="" width="96" height="96" loading="lazy">' if p.get("photo") else f'<span>{initials(p["latin_name"])}</span>'
+    return f'<button type="button" class="car-face" data-i="{i}" aria-label="{e(t("car_go").format(name=p["name"]))}" title="{e(p["name"])}">{pic}</button>'
+
+def carousel(ppl):
+    cards = "".join(profile_card(p) for p in ppl); faces = "".join(car_face(i, p) for i, p in enumerate(ppl))
     return f'''<div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="{t("car_label")}">
     <div class="car-track" tabindex="0">{cards}</div>
-    <div class="car-ui"><div class="car-progress"><i></i></div><span class="car-count" dir="ltr" aria-hidden="true"></span>
+    <div class="car-ui"><div class="car-faces" role="group" aria-label="{t("car_faces")}">{faces}</div>
     <button class="icon-btn car-btn" data-dir="-1" aria-label="{t("car_prev")}">{I["arrow"]}</button><button class="icon-btn car-btn" data-dir="1" aria-label="{t("car_next")}">{I["arrow"]}</button></div></div>'''
 
 def faq_block(items):
@@ -499,7 +505,7 @@ def build_home():
       <div class="space-body"><span class="mono" style="color:#86BC25">{p["n"]} / {e(p["name"])}</span><p class="promise">{e(p["title"])}</p><p>{e(p["lede"])}</p>
       <div class="chips">{"".join(f'<span class="chip">{e(c)}</span>' for c in p["chips"])}</div>
       <a class="arrow-link" href="pillars.html#{p["id"]}">{t("p_explore").format(x=e(p["name"]))} {I["arrow"]}</a></div></article>''' for i, p in enumerate(C.PILLARS))
-    ppl = carousel("".join(profile_card(p) for p in people()))
+    ppl = carousel(people())
     pstats = "".join(f"<div>{num(a)}<span>{b}</span></div>" for a, b in t("proof_stats"))
     pstats = f'<div class="proof-stats">{pstats}</div>' if pstats else ""
     stats_band = f'<section aria-label="{t("stats_label")}"><div class="wrap"><div class="stats">{stats}</div></div></section>' if stats else ""
